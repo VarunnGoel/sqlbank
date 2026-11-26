@@ -8,3 +8,9 @@ var/*.db
 corpus/
 .vercel
 .env*
+
+# Internal notes and one-off corpus tooling (kept locally, not published)
+LEARNSQL_COMPLETE.md
+PHASE_3B_COMPLETE.md
+TAKEOVER_REPORT.md
+scripts/enrich_leetcode_tables.py

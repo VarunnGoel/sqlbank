@@ -8,6 +8,5 @@ var
 tests
 docs
 dist
-scripts/enrich_leetcode_tables.py
 .env*
 .vercel
