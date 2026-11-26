@@ -1,0 +1,8 @@
+fastapi>=0.128,<1
+uvicorn>=0.48,<1
+pydantic>=2.13,<3
+pytest>=9,<10
+httpx>=0.28,<1
+# Optional native runtimes:
+psycopg>=3.2
+pymysql>=1.1

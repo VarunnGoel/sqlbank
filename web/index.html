@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>SQLBank</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" id="cmTheme">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand" href="/problems" aria-label="SQLBank problems">SQL<span>Bank</span></a>
+      <span class="brand-meta" id="questionCount">SQL practice</span>
+    </div>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/problems" class="topnav-link" id="problemsLink">Problems</a>
+      <a href="/learnsql" class="topnav-link" id="learnSQLLink">LearnSQL</a>
+      <button class="topnav-link button-link" id="progressBtn" type="button">Progress</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">☾</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="browserPage" class="browser-page">
+      <div class="browser-head">
+        <div>
+          <div class="eyebrow">Problem set</div>
+          <h1>SQL problems</h1>
+          <p class="muted">Browse the full corpus, filter by the skills you need, and jump straight into the editor.</p>
+        </div>
+        <div class="progress-summary-card" id="browserProgress" aria-live="polite"></div>
+      </div>
+      <div class="filter-shell" aria-label="Problem filters">
+        <div class="filter-chips" role="tablist" aria-label="Status filters">
+          <button class="filter-chip active" data-preset="all" role="tab">All</button>
+          <button class="filter-chip" data-preset="easy" role="tab">Easy</button>
+          <button class="filter-chip" data-preset="medium" role="tab">Medium</button>
+          <button class="filter-chip" data-preset="hard" role="tab">Hard</button>
+          <button class="filter-chip" data-preset="solved" role="tab">Solved</button>
+          <button class="filter-chip" data-preset="unsolved" role="tab">Unsolved</button>
+          <button class="filter-chip" data-preset="bookmarked" role="tab">Bookmarked</button>
+        </div>
+        <div class="filter-grid">
+          <label class="search-field"><span>Search</span><input id="browserSearch" placeholder="Title, ID, keyword…" autocomplete="off"></label>
+          <label><span>Topic</span><select id="browserTopic"><option value="">All topics</option></select></label>
+          <label><span>Dialect</span><select id="browserDialect"><option value="">All dialects</option></select></label>
+          <label><span>Dataset</span><select id="browserDataset"><option value="">Any dataset</option><option value="true">Dataset available</option><option value="false">No dataset</option></select></label>
+          <label><span>Judging</span><select id="browserJudge"><option value="">Any</option><option value="true">Auto-judge</option><option value="false">Practice mode</option></select></label>
+        </div>
+      </div>
+      <div class="browser-toolbar">
+        <span id="browserResultCount" class="muted"></span>
+        <div class="pager"><button id="browserPrev" class="secondary" type="button">← Prev</button><span id="browserPageInfo"></span><button id="browserNext" class="secondary" type="button">Next →</button></div>
+      </div>
+      <div id="browserList" class="browser-list" aria-live="polite"></div>
+    </section>
+
+    <section id="learnPage" class="learn-page" hidden>
+      <div class="learn-hero">
+        <div>
+          <div class="eyebrow">Structured learning path</div>
+          <h1>LearnSQL</h1>
+          <p class="learn-lead">A deliberate route through the real SQLBank corpus. Start with SELECT, finish with advanced analytical SQL. Every question appears once.</p>
+        </div>
+        <div class="learn-progress" id="learnProgress"></div>
+      </div>
+      <div class="learn-toolbar">
+        <div class="learn-meta" id="learnMeta"></div>
+        <button id="learnContinue" class="primary" type="button">Continue learning →</button>
+      </div>
+      <div id="learnModules" class="learn-modules" aria-live="polite"></div>
+    </section>
+
+    <section id="workspacePage" class="workspace-page" hidden>
+      <div class="workspace-bar">
+        <div class="workspace-nav">
+          <a class="back-link" href="/problems">← Problems</a>
+          <span id="navPosition" class="muted"></span>
+        </div>
+        <div class="workspace-actions">
+          <button id="randomBtn" class="secondary" type="button">Random</button>
+          <button id="workspaceBookmark" class="secondary" type="button">☆ Bookmark</button>
+          <button id="workspaceComplete" class="secondary completion-button" type="button" aria-pressed="false">✓ Mark as done</button>
+          <button id="prevQuestion" class="secondary" type="button">← Prev</button>
+          <button id="nextQuestion" class="primary" type="button">Next →</button>
+        </div>
+      </div>
+      <div class="workspace-grid" id="workspaceGrid">
+        <article class="pane problem-pane" id="problemPane">
+          <div class="pane-header"><span>Problem</span><span id="problemStatus" class="status-pill"></span></div>
+          <div class="pane-scroll" id="problemScroll">
+            <div class="problem-identity">
+              <div class="eyebrow" id="problemId"></div>
+              <h1 id="problemTitle"></h1>
+              <div id="problemMeta" class="problem-meta"></div>
+            </div>
+            <section class="content-section"><h2>Problem</h2><div id="problemStatement" class="problem-copy"></div></section>
+            <section class="content-section" id="requirementsSection"><h2>Requirements</h2><div id="requirements" class="rich-list muted"></div></section>
+            <section class="content-section" id="hintsSection" hidden><h2>Hints</h2><ol id="hints" class="hint-list"></ol></section>
+            <section class="content-section" id="notesSection"><h2>Data & judging</h2><div id="problemNotes" class="info-stack"></div></section>
+            <section class="content-section" id="solutionSection"><div class="section-title-row"><h2>Solution</h2><button id="solutionBtn" class="text-btn" type="button">View editorial</button></div><div id="solutionContent" class="solution-content muted">Editorial available on request.</div></section>
+          </div>
+        </article>
+
+        <div class="splitter vertical" id="leftSplitter" role="separator" aria-label="Resize problem panel"></div>
+
+        <section class="pane editor-pane" id="editorPane">
+          <div class="pane-header editor-header">
+            <div class="editor-title"><span>SQL</span><span id="editorState" class="muted">Unsaved</span></div>
+            <div class="editor-controls"><label class="engine-label"><span>Engine</span><select id="engineSelect"></select></label></div>
+          </div>
+          <div class="editor-host" id="editorHost"><textarea id="sqlEditor" aria-label="SQL editor"></textarea></div>
+          <div class="editor-footer">
+            <div class="shortcut-hint"><span>⌘/Ctrl + Enter</span> Run <span>⌘/Ctrl + Shift + Enter</span> Submit</div>
+            <div class="editor-buttons"><button id="formatBtn" class="secondary" type="button">Format</button><button id="runBtn" class="secondary" type="button">Run</button><button id="submitBtn" class="primary" type="button">Submit</button></div>
+          </div>
+        </section>
+
+        <div class="splitter vertical" id="rightSplitter" role="separator" aria-label="Resize schema panel"></div>
+
+        <aside class="pane schema-pane" id="schemaPane">
+          <div class="pane-header"><span>Database</span><span id="datasetBadge" class="status-pill"></span></div>
+          <div class="pane-scroll">
+            <div class="schema-summary" id="schemaSummary"></div>
+            <div id="schemaTables" class="schema-tables"></div>
+          </div>
+        </aside>
+
+        <div class="results-pane" id="resultsPane">
+          <div class="splitter horizontal" id="bottomSplitter" role="separator" aria-label="Resize results panel"></div>
+          <div class="results-header">
+            <div class="console-tabs" role="tablist">
+              <button class="console-tab active" data-console="result" role="tab">Result</button>
+              <button class="console-tab" data-console="history" role="tab">Submission</button>
+            </div>
+            <div class="result-meta" id="resultMeta"></div>
+          </div>
+          <div class="results-content">
+            <div id="resultConsole" class="console-view"></div>
+            <div id="historyConsole" class="console-view" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="progressDialog" class="dialog">
+    <div class="dialog-head"><div><div class="eyebrow">Your practice</div><h2>Progress</h2></div><button class="icon-btn" id="closeProgress" type="button" aria-label="Close progress">×</button></div>
+    <div id="progressContent" class="progress-content"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
