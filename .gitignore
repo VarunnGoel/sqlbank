@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 var/*.db
 .DS_Store
+.claude/
+corpus/
+.vercel
+.env*

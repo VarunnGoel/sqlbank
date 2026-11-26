@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from .service import PlatformService
@@ -34,6 +34,12 @@ def root():
 
 
 @app.get("/learnsql", include_in_schema=False)
+def learnsql_redirect():
+    # The course was renamed "SQL Track"; keep old links and bookmarks working.
+    return RedirectResponse("/sql-track", status_code=301)
+
+
+@app.get("/sql-track", include_in_schema=False)
 @app.get("/problems", include_in_schema=False)
 @app.get("/problems/{qid}", include_in_schema=False)
 @app.get("/progress", include_in_schema=False)

@@ -316,7 +316,10 @@ def test_learnsql_neighbors_follow_the_curated_course_order():
     assert data == {'previous': None, 'next': 'sql-0006', 'position': 1, 'total': 127}
 
 
-def test_learnsql_page_and_route():
-    page = client.get('/learnsql')
+def test_sql_track_page_and_legacy_redirect():
+    page = client.get('/sql-track')
     assert page.status_code == 200
-    assert 'LearnSQL' in page.text
+    assert 'SQL Track' in page.text
+    legacy = client.get('/learnsql', follow_redirects=False)
+    assert legacy.status_code == 301
+    assert legacy.headers['location'] == '/sql-track'

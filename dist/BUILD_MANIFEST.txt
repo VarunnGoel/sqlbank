@@ -1,4 +1,4 @@
-SQLBank Phase 3B static build
-question UI: 3-pane workspace
-assets: 63403 bytes
+SQLBank static build
+screens: problems explorer, LearnSQL, progress dashboard, 3-pane SQL workspace
+assets: 189060 bytes
 source: web/
